@@ -35,6 +35,8 @@ docker compose up --build
 
 После запуска в папке output появятся threat-report-*.json, threat-report-*.csv и verdicts.png
 
+<img width="444" height="116" alt="image" src="https://github.com/user-attachments/assets/3b36dfb1-f767-47b7-bce5-eba628725e8e" />
+
 ## Тесты
 
 ```
@@ -42,3 +44,5 @@ docker compose run --rm threat-monitor pytest -v
 ```
 
 18 тестов: скоринг и нормализация весов, валидация статистики VirusTotal, локальный фид, парсинг EVE, Retry-After для URLhaus
+
+<img width="1338" height="301" alt="image" src="https://github.com/user-attachments/assets/1ba26b07-680e-433f-80e7-d4777c6e0e9c" />
