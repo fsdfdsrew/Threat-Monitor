@@ -1,0 +1,19 @@
+services:
+  threat-monitor:
+    build: .
+    container_name: threat-monitor
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app/src
+    volumes:
+      - ./sample-eve.json:/app/eve.json:ro
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    command: >
+      python -m threat_monitor
+      --eve /app/eve.json
+      --feed /app/data/local_feed.example.json
+      --output /app/output
+      --threshold 70
+      --verbose

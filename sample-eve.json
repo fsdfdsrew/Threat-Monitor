@@ -1,0 +1,2 @@
+{"timestamp":"2026-01-15T10:00:00.000000+0000","event_type":"dns","src_ip":"192.168.10.15","dest_ip":"8.8.8.8","dns":{"rrname":"example.com","rrtype":"A"}}
+{"timestamp":"2026-01-15T10:00:01.000000+0000","event_type":"http","src_ip":"192.168.10.15","dest_ip":"203.0.113.8","http":{"hostname":"www.example.com","url":"http://www.example.com/index.html"}}

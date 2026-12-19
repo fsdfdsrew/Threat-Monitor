@@ -1,0 +1,7 @@
+indicator,type,scope,risk_score,verdict,recommended_action,reasons
+example.com,domain,unknown,100.0,malicious,would_block,local_feed: malicious indicator reported; urlhaus: malicious indicator reported
+www.example.com,domain,unknown,0.0,low_risk,monitor,local_feed: explicit clean/no-match result; urlhaus: explicit clean/no-match result
+192.168.10.15,ip,internal,100.0,malicious,would_block,local_feed: malicious indicator reported
+203.0.113.8,ip,internal,,unknown,manual_review,No usable threat-intelligence evidence
+8.8.8.8,ip,public,0.0,low_risk,monitor,local_feed: explicit clean/no-match result
+http://www.example.com/index.html,url,unknown,41.67,suspicious,alert,local_feed: malicious indicator reported; urlhaus: explicit clean/no-match result

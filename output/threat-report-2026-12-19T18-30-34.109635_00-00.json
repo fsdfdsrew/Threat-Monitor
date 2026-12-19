@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-19T18:30:34.109635+00:00",
+  "source_file": "/app/eve.json",
+  "findings": [
+    {
+      "indicator": {
+        "value": "example.com",
+        "type": "domain",
+        "scope": "unknown"
+      },
+      "risk_score": 100.0,
+      "verdict": "malicious",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "matched",
+          "score": 100.0,
+          "malicious": true,
+          "details": {
+            "source": "internal-ti",
+            "confidence": 0.85,
+            "description": "Домен из фишинговой рассылки"
+          },
+          "error": null
+        },
+        {
+          "provider": "urlhaus",
+          "status": "ok",
+          "score": 100.0,
+          "malicious": true,
+          "details": {
+            "host": "example.com",
+            "blacklists": {
+              "spamhaus_dbl": "not listed",
+              "surbl": "not listed"
+            }
+          },
+          "error": null
+        }
+      ],
+      "reasons": [
+        "local_feed: malicious indicator reported",
+        "urlhaus: malicious indicator reported"
+      ],
+      "recommended_action": "would_block"
+    },
+    {
+      "indicator": {
+        "value": "www.example.com",
+        "type": "domain",
+        "scope": "unknown"
+      },
+      "risk_score": 0.0,
+      "verdict": "low_risk",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "matched",
+          "score": 0.0,
+          "malicious": false,
+          "details": {
+            "source": "allowlist",
+            "confidence": 1.0,
+            "description": "Легитимный поддомен из allowlist"
+          },
+          "error": null
+        },
+        {
+          "provider": "urlhaus",
+          "status": "no_results",
+          "score": 0.0,
+          "malicious": false,
+          "details": {},
+          "error": null
+        }
+      ],
+      "reasons": [
+        "local_feed: explicit clean/no-match result",
+        "urlhaus: explicit clean/no-match result"
+      ],
+      "recommended_action": "monitor"
+    },
+    {
+      "indicator": {
+        "value": "192.168.10.15",
+        "type": "ip",
+        "scope": "internal"
+      },
+      "risk_score": 100.0,
+      "verdict": "malicious",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "matched",
+          "score": 100.0,
+          "malicious": true,
+          "details": {
+            "source": "internal-ti",
+            "confidence": 0.9,
+            "description": "Внутренний хост, замечен в подозрительной DNS-активности"
+          },
+          "error": null
+        }
+      ],
+      "reasons": [
+        "local_feed: malicious indicator reported"
+      ],
+      "recommended_action": "would_block"
+    },
+    {
+      "indicator": {
+        "value": "203.0.113.8",
+        "type": "ip",
+        "scope": "internal"
+      },
+      "risk_score": null,
+      "verdict": "unknown",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "no_match",
+          "score": null,
+          "malicious": null,
+          "details": {},
+          "error": null
+        }
+      ],
+      "reasons": [
+        "No usable threat-intelligence evidence"
+      ],
+      "recommended_action": "manual_review"
+    },
+    {
+      "indicator": {
+        "value": "8.8.8.8",
+        "type": "ip",
+        "scope": "public"
+      },
+      "risk_score": 0.0,
+      "verdict": "low_risk",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "matched",
+          "score": 0.0,
+          "malicious": false,
+          "details": {
+            "source": "allowlist",
+            "confidence": 1.0,
+            "description": "Публичный DNS, в allowlist"
+          },
+          "error": null
+        }
+      ],
+      "reasons": [
+        "local_feed: explicit clean/no-match result"
+      ],
+      "recommended_action": "monitor"
+    },
+    {
+      "indicator": {
+        "value": "http://www.example.com/index.html",
+        "type": "url",
+        "scope": "unknown"
+      },
+      "risk_score": 41.67,
+      "verdict": "suspicious",
+      "evidence": [
+        {
+          "provider": "local_feed",
+          "status": "matched",
+          "score": 100.0,
+          "malicious": true,
+          "details": {
+            "source": "internal-ti",
+            "confidence": 0.8,
+            "description": "URL с фишинговой страницы"
+          },
+          "error": null
+        },
+        {
+          "provider": "urlhaus",
+          "status": "no_results",
+          "score": 0.0,
+          "malicious": false,
+          "details": {},
+          "error": null
+        }
+      ],
+      "reasons": [
+        "local_feed: malicious indicator reported",
+        "urlhaus: explicit clean/no-match result"
+      ],
+      "recommended_action": "alert"
+    }
+  ],
+  "events_read": 2,
+  "malformed_lines": 0,
+  "threshold": 70.0
+}
